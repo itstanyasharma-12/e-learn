@@ -1,0 +1,223 @@
+"use client"
+
+import type React from "react"
+
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
+import Link from "next/link"
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { ArrowLeft, CheckCircle2, Mail, Phone, MapPin } from "lucide-react"
+
+export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  })
+  const [submitted, setSubmitted] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsLoading(true)
+
+    try {
+      // Simulate API call
+      await new Promise((resolve) => setTimeout(resolve, 1500))
+      console.log("Contact form submitted:", formData)
+      setSubmitted(true)
+
+      setTimeout(() => {
+        setSubmitted(false)
+        setFormData({ name: "", email: "", subject: "", message: "" })
+      }, 3000)
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main>
+        {/* Breadcrumb */}
+        <section className="py-4 px-4 bg-muted border-b border-border">
+          <div className="max-w-7xl mx-auto">
+            <Link href="/" className="inline-flex items-center gap-2 text-primary hover:text-primary/80">
+              <ArrowLeft className="w-4 h-4" />
+              Back to Home
+            </Link>
+          </div>
+        </section>
+
+        {/* Page Header */}
+        <section className="py-12 md:py-20 px-4 bg-gradient-to-br from-primary/5 to-secondary/5">
+          <div className="max-w-7xl mx-auto text-center">
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Get In Touch</h1>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Have questions about our courses? Want to partner with us? We'd love to hear from you. Reach out anytime!
+            </p>
+          </div>
+        </section>
+
+        {/* Contact Section */}
+        <section className="py-16 md:py-24 px-4">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid md:grid-cols-3 gap-8 mb-16">
+              {/* Contact Info Cards */}
+              <div className="bg-card border border-border rounded-2xl p-8 text-center">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Mail className="w-8 h-8 text-primary" />
+                </div>
+                <h3 className="text-lg font-bold text-foreground mb-2">Email</h3>
+                <p className="text-muted-foreground mb-4">support@arisiumlearn.com</p>
+                <p className="text-sm text-muted-foreground">We typically respond within 24 hours</p>
+              </div>
+
+              <div className="bg-card border border-border rounded-2xl p-8 text-center">
+                <div className="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Phone className="w-8 h-8 text-secondary" />
+                </div>
+                <h3 className="text-lg font-bold text-foreground mb-2">Phone</h3>
+                <p className="text-muted-foreground mb-4">+91 (pending)</p>
+                <p className="text-sm text-muted-foreground">Available Monday - Friday, 10am - 6pm IST</p>
+              </div>
+
+              <div className="bg-card border border-border rounded-2xl p-8 text-center">
+                <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <MapPin className="w-8 h-8 text-accent" />
+                </div>
+                <h3 className="text-lg font-bold text-foreground mb-2">Location</h3>
+                <p className="text-muted-foreground mb-4">India</p>
+                <p className="text-sm text-muted-foreground">Online support available globally</p>
+              </div>
+            </div>
+
+            {/* Contact Form */}
+            <div className="max-w-2xl mx-auto bg-card border border-border rounded-2xl p-8 md:p-12">
+              <h2 className="text-3xl font-bold text-foreground mb-8">Send us a Message</h2>
+
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label className="block text-sm font-semibold text-foreground mb-2">Full Name *</label>
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    className="w-full px-4 py-3 rounded-lg bg-background border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                    placeholder="Your Name"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-foreground mb-2">Email Address *</label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    className="w-full px-4 py-3 rounded-lg bg-background border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                    placeholder="your@email.com"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-foreground mb-2">Subject *</label>
+                  <input
+                    type="text"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    required
+                    className="w-full px-4 py-3 rounded-lg bg-background border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                    placeholder="How can we help?"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-foreground mb-2">Message *</label>
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                    rows={6}
+                    className="w-full px-4 py-3 rounded-lg bg-background border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+                    placeholder="Tell us more about your inquiry..."
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full bg-primary text-primary-foreground py-3 rounded-lg font-semibold hover:bg-primary/90 disabled:opacity-50"
+                >
+                  {isLoading ? "Sending..." : "Send Message"}
+                </Button>
+
+                {submitted && (
+                  <div className="p-4 bg-accent/10 border border-accent rounded-lg flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="font-semibold text-foreground">Message Sent Successfully!</h3>
+                      <p className="text-sm text-muted-foreground mt-1">
+                        Thank you for reaching out. We'll get back to you soon.
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </form>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="py-16 md:py-24 px-4 bg-muted">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-foreground mb-4">Frequently Asked Questions</h2>
+              <p className="text-lg text-muted-foreground">Quick answers to common questions</p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              {[
+                {
+                  q: "How do I enroll in a course?",
+                  a: "Visit our Courses page, select the course you're interested in, and click Enroll. Fill out the registration form and you'll get access within 24 hours.",
+                },
+                {
+                  q: "Do you offer refunds?",
+                  a: "Yes, we offer a 30-day money-back guarantee. If you're not satisfied, contact support within 30 days for a full refund.",
+                },
+                {
+                  q: "Can I access the course material offline?",
+                  a: "Course materials and recorded sessions are available in our learning platform. You can download resources for offline access.",
+                },
+                {
+                  q: "Is the internship opportunity guaranteed?",
+                  a: "Yes, all our students get access to 1-6 month internship opportunities with real companies. Our team helps match you with the right role.",
+                },
+              ].map((faq, index) => (
+                <div key={index} className="bg-card border border-border rounded-xl p-6">
+                  <h3 className="font-bold text-foreground mb-3">{faq.q}</h3>
+                  <p className="text-muted-foreground text-sm">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  )
+}
